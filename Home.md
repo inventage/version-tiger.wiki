@@ -3,3 +3,7 @@ Are you tired of the renaming orgy every time your project changes the version? 
 <a href='https://raw.github.com/wiki/inventage/snapshere-khan/update_version_dialog.png'>
   <img src='https://raw.github.com/wiki/inventage/snapshere-khan/update_version_dialog.png' width='480px' />
 </a>
+
+# Table of Contents
+
+[[How to install?]]
