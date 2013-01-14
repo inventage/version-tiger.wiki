@@ -6,4 +6,15 @@ Are you tired of the renaming orgy every time your project changes the version? 
 
 # Table of Contents
 
-[[How to install?]]
+## [[User's Manual]]
+
+* [[Installation]]
+* [[Eclipse Dialog]]
+* [[Own Universe Definitions]]
+* [[Command Line Tool]]
+* [[Batch File Usage]]
+
+## [[Developer's Manual]]
+
+* [[Project Structure]]
+* [[Data Model]]
