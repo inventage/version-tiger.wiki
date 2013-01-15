@@ -37,7 +37,7 @@ Updates the version in the projects matching the provided id pattern (use '*' as
 **Example**
 
     project /home/me/workspace/com.inventage.project.plugin
-    version com.inventage.project.\* 1.2.3-SNAPSHOT
+    version com.inventage.project.* 1.2.3-SNAPSHOT
 
 ***
 
