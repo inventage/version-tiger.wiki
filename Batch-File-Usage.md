@@ -1,4 +1,4 @@
-The Snapshere Khan batch files use an easy command language to automate large versioning tasks. It is a plain text format and the files contain one operation per line. Technically, the extension of the batch files is irrelevant, but if you want them to be recognized by the Eclipse plugin, you need to set the extension as *.versiontool*.
+The Version Tiger batch files use an easy command language to automate large versioning tasks. It is a plain text format and the files contain one operation per line. Technically, the extension of the batch files is irrelevant, but if you want them to be recognized by the Eclipse plugin, you need to set the extension as *.versiontool*.
 
 This is a small example:
 
@@ -22,7 +22,7 @@ This is a presentation of the available commands. They can be used in batch file
 
 ### project \<path\>
 
-Adds the project at the provided file system path to the ad hoc universe. Every instance of the Snapshere Khan forms its own universe.
+Adds the project at the provided file system path to the ad hoc universe. Every instance of the Version Tiger forms its own universe.
 
 **Example**
 
@@ -214,8 +214,8 @@ Contents of the file *snapshot.versiontool*:
 
 To release, you now can call the following command from a project directory:
 
-    $ java -jar snapshere-khan-cli.jar release.versiontool
+    $ java -jar version-tiger-cli.jar release.versiontool
     
 Analogous, call the following for snapshotting the project:
 
-    $ java -jar snapshere-khan-cli.jar snapshot.versiontool
+    $ java -jar version-tiger-cli.jar snapshot.versiontool

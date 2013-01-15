@@ -20,7 +20,7 @@ You may put it into an arbitrary directory. Usually, you want to keep it in the 
 
 To start the interactive mode, just execute the JAR without parameters:
 
-    $ java -jar snapshere-khan-cli.jar
+    $ java -jar version-tiger-cli.jar
 
 You may now enter commands according to the rules in [[Batch File Usage]]. For the help screen, just enter 'help' and press return.
 
@@ -30,7 +30,7 @@ You may now enter commands according to the rules in [[Batch File Usage]]. For t
 
 Assuming you have a batch file *myVersionings.versiontool* at hand (for syntax and hints see the [[Batch File Usage]] page). Execute the JAR file with your batch file as argument:
 
-    $ java -jar snapshere-khan-cli.jar myVersionings.versiontool
+    $ java -jar version-tiger-cli.jar myVersionings.versiontool
     
 The operations declared in the file are subsequently executed.
 
