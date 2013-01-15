@@ -12,7 +12,7 @@ After you set up the universe and version operation, hitting the 'Finish' button
 
 The project universe is the set of projects considered for dependency calculation. This means that if you select a project for version update, and there are references to it in other projects in the universe, these references get updated even if the other projects haven't been selected explicitly. 
 
-To prevent such dependency updates on certain projects, you need to take them out of the universe. By default, there is only the so called 'workspace universe' present -- the universe containing all projects in the current workspace. To define an own universe, see the page [[Own Universe Definition]].
+To prevent such dependency updates on certain projects, you need to take them out of the universe. By default, there is only the so called 'workspace universe' present -- the universe containing all projects in the current workspace. To define an own universe, see the page [[Own Universe Definitions]].
 
 ## Version operation
 
