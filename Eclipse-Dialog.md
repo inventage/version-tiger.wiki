@@ -1,6 +1,6 @@
 Once the eclipse plugin was successfully installed, there appears a new context menu item on projects: "Update version...".
 
-[[update_version_context_menue_entry.png]]
+[[update_version_context_menu_entry.png]]
 
 If you click on this entry, the plugin dialog appears, showing the projects of your universe and the instruments to change their version:
 
