@@ -36,7 +36,8 @@ Updates the version in the projects matching the provided id pattern (use '*' as
 
 **Example**
 
-    project /home/me/workspace/com.inventage.project.plugin
+    project /home/me/workspace/com.inventage.project.plugin1
+    project /home/me/workspace/com.inventage.project.plugin2
     version com.inventage.project.* 1.2.3-SNAPSHOT
 
 ***
@@ -218,4 +219,3 @@ To release, you now can call the following command from a project directory:
 Analogous, call the following for snapshotting the project:
 
     $ java -jar snapshere-khan-cli.jar snapshot.versiontool
-
