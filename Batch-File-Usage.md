@@ -1,8 +1,8 @@
-The Version Tiger batch files use an easy command language to automate large versioning tasks. It is a plain text format and the files contain one operation per line. Technically, the extension of the batch files is irrelevant, but if you want them to be recognized by the Eclipse plugin, you need to set the extension as *.versiontool*.
+The Version Tiger batch files use an easy command language to automate large versioning tasks. It is a plain text format and the files contain one operation per line. Technically, the extension of the batch files is irrelevant, but if you want them to be recognized by the Eclipse plugin, you need to set the extension as *.versiontiger*.
 
 This is a small example:
 
-    # sample.versiontool
+    # sample.versiontiger
     
     # Add projects to universe
     project /home/me/workspace/com.inventage.project.plugin
@@ -116,13 +116,13 @@ Includes the batch file found at the provided path and executes it in the contex
 
 **Example**
 
-Contents of *release.versiontool*:
+Contents of *release.versiontiger*:
 
     project /home/me/workspace/com.inventage.project.plugin
 
 Contents of another file:
 
-    include /home/me/workspace/tools/release.versiontool
+    include /home/me/workspace/tools/release.versiontiger
     snapshot com.inventage.project.plugin
 
 ***
@@ -177,9 +177,9 @@ The (simplified) POM file of the artifact has the following contents afterwards:
 
 ## Sample 
 
-The following sample uses a project scenario which needs to release and snapshot from time to time. The respective commands are placed in two distinct *.versiontool* files which can be called on demand.
+The following sample uses a project scenario which needs to release and snapshot from time to time. The respective commands are placed in two distinct *.versiontiger* files which can be called on demand.
 
-Contents of the file *projects.versiontool*:
+Contents of the file *projects.versiontiger*:
 
     project ./../service/my.plugin1
     project ./../service/my.plugin2
@@ -190,7 +190,7 @@ Contents of the file *projects.versiontool*:
     project ./../client/my.plugin7
     # ...
 
-Contents of the file *release.versiontool*:
+Contents of the file *release.versiontiger*:
 
     my.plugin1 release
     my.plugin2 release
@@ -201,7 +201,7 @@ Contents of the file *release.versiontool*:
     my.plugin7 release
     # ...
 
-Contents of the file *snapshot.versiontool*:
+Contents of the file *snapshot.versiontiger*:
 
     my.plugin1 snapshot
     my.plugin2 snapshot
@@ -214,8 +214,8 @@ Contents of the file *snapshot.versiontool*:
 
 To release, you now can call the following command from a project directory:
 
-    $ java -jar version-tiger-cli.jar release.versiontool
+    $ java -jar version-tiger-cli.jar release.versiontiger
     
 Analogous, call the following for snapshotting the project:
 
-    $ java -jar version-tiger-cli.jar snapshot.versiontool
+    $ java -jar version-tiger-cli.jar snapshot.versiontiger

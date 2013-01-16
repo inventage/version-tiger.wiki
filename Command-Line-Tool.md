@@ -28,14 +28,14 @@ You may now enter commands according to the rules in [[Batch File Usage]]. For t
 
 ## Executing batch files on the console
 
-Assuming you have a batch file *myVersionings.versiontool* at hand (for syntax and hints see the [[Batch File Usage]] page). Execute the JAR file with your batch file as argument:
+Assuming you have a batch file *myVersionings.versiontiger* at hand (for syntax and hints see the [[Batch File Usage]] page). Execute the JAR file with your batch file as argument:
 
-    $ java -jar version-tiger-cli.jar myVersionings.versiontool
+    $ java -jar version-tiger-cli.jar myVersionings.versiontiger
     
 The operations declared in the file are subsequently executed.
 
 ## Executing batch files in Eclipse
 
-If there lies a file with the extension *.versiontool* in a project in the Eclipse workspace, right-clicking on it yields the entry 'Run versioning commands...'. Click on it to execute the contents of the file.
+If there lies a file with the extension *.versiontiger* in a project in the Eclipse workspace, right-clicking on it yields the entry 'Run versioning commands...'. Click on it to execute the contents of the file.
 
 [[run_versioning_commands_context_menu_entry.png]]
