@@ -14,6 +14,6 @@ Store this information as xml file, e.g. *myProjectUniverseDefinition.xml*.
 
 ## Adding new universes via preferences
 
-To make your self-defined universe available to the tool, you need to provide its location as a preference. Open the Eclipse Preferences ('Window -> Preferences') and add your xml file with the 'Add...' button. For the file being accepted, all locations need to point to valid directories.
+To make your self-defined universe available to the tool, you need to provide its location as a preference. Open the Eclipse Preferences ('Window -> Preferences'), search for the 'Versioning' list entry, and add your xml file with the 'Add...' button. For the file being accepted, all locations need to point to valid directories.
 
 [[preferences_versioning.png]]
