@@ -155,7 +155,7 @@ The (simplified) POM file of the artifact has the following contents afterwards:
         </properties>
     </project>
 
-The use of the internal variables are demonstrated with this simple example:
+The use of the internal variables is demonstrated with this simple example:
     
     project /home/me/workspace/com.inventage.project.other_plugin
     version com.inventage.project.other_plugin 0.0.3
