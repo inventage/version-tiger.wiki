@@ -157,9 +157,11 @@ The (simplified) POM file of the artifact has the following contents afterwards:
 
 The use of the internal variables is demonstrated with this simple example:
     
+    # First, we set the version of the 'other_plugin'
     project /home/me/workspace/com.inventage.project.other_plugin
     version com.inventage.project.other_plugin 0.0.3
     
+    # Then, we add this version as property in the POM file of another plugin.
     project /home/me/workspace/com.inventage.project.plugin
     property com.inventage.project.plugin otherPluginVersion ${version:com.inventage.project.other_plugin}
 
