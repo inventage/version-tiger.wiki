@@ -181,6 +181,7 @@ The following sample uses a project scenario which needs to release and snapshot
 
 Contents of the file *projects.versiontiger*:
 
+    # Universe definition
     project ./../service/my.plugin1
     project ./../service/my.plugin2
     project ./../server/my.plugin3
@@ -192,6 +193,10 @@ Contents of the file *projects.versiontiger*:
 
 Contents of the file *release.versiontiger*:
 
+    # Including the universe
+    include projects.versiontiger
+
+    # Releasing all artifacts
     my.plugin1 release
     my.plugin2 release
     my.plugin3 release
@@ -203,6 +208,10 @@ Contents of the file *release.versiontiger*:
 
 Contents of the file *snapshot.versiontiger*:
 
+    # Including the universe
+    include projects.versiontiger
+
+    # Snapshotting all artifacts
     my.plugin1 snapshot
     my.plugin2 snapshot
     my.plugin3 snapshot
