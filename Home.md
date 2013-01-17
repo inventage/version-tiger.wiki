@@ -16,5 +16,6 @@ Are you tired of the renaming orgy every time your project changes the version? 
 
 ## [[Developer's Manual]]
 
+* [[Workspace Setup]]
 * [[Project Structure]]
 * [[Data Model]]
