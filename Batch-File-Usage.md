@@ -199,13 +199,13 @@ Contents of the file *release.versiontiger*:
     include projects.versiontiger
 
     # Releasing all artifacts
-    my.plugin1 release
-    my.plugin2 release
-    my.plugin3 release
-    my.plugin4 release
-    my.plugin5 release
-    my.plugin6 release
-    my.plugin7 release
+    release my.plugin1
+    release my.plugin2
+    release my.plugin3
+    release my.plugin4
+    release my.plugin5
+    release my.plugin6
+    release my.plugin7
     # ...
 
 Contents of the file *snapshot.versiontiger*:
@@ -214,13 +214,13 @@ Contents of the file *snapshot.versiontiger*:
     include projects.versiontiger
 
     # Snapshotting all artifacts
-    my.plugin1 snapshot
-    my.plugin2 snapshot
-    my.plugin3 snapshot
-    my.plugin4 snapshot
-    my.plugin5 snapshot
-    my.plugin6 snapshot
-    my.plugin7 snapshot
+    snapshot my.plugin1
+    snapshot my.plugin2
+    snapshot my.plugin3
+    snapshot my.plugin4
+    snapshot my.plugin5
+    snapshot my.plugin6
+    snapshot my.plugin7
     # ...
 
 To release, you now can call the following command from a project directory:
