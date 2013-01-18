@@ -127,6 +127,21 @@ Contents of another file:
 
 ***
 
+### addConfiguration \<key\> \<value\>
+
+Allows to globally set certain system properties and configuration items. We currently support the following configuration items:
+
+* **osgi.release.qualifier**: Defines the qualifier which is used on OSGI release versions. By default, this is the empty string.
+* **osgi.snapshot.qualifier**: Defines the qualifier which is used on OSGI snapshot versions. By default, this is 'qualifier'.
+
+**Example**
+
+    project /home/me/workspace/com.inventage.project.plugin
+    addConfiguration osgi.release.qualifier release
+    release com.inventage.project.plugin
+
+***
+
 ### property \<artifact id\> \<key\> \<value\>
 
 Writes a property into the POM file of the provided project. Besides arbitrary strings for the *key* and *value* you may also use the following variables which wrap properties of other projects in the universe.
