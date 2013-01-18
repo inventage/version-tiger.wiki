@@ -134,8 +134,6 @@ Allows to globally set certain system properties and configuration items. We cur
 * **osgi.release.qualifier**: Defines the qualifier which is used on OSGI release versions. By default, this is the empty string.
 * **osgi.snapshot.qualifier**: Defines the qualifier which is used on OSGI snapshot versions. By default, this is 'qualifier'.
 
-Note that such settings must be performed before adding any projects for having them influencing the said projects.
-
 **Example**
 
     setting osgi.release.qualifier release
