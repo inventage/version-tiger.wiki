@@ -127,17 +127,19 @@ Contents of another file:
 
 ***
 
-### addConfiguration \<key\> \<value\>
+### setting \<key\> \<value\>
 
 Allows to globally set certain system properties and configuration items. We currently support the following configuration items:
 
 * **osgi.release.qualifier**: Defines the qualifier which is used on OSGI release versions. By default, this is the empty string.
 * **osgi.snapshot.qualifier**: Defines the qualifier which is used on OSGI snapshot versions. By default, this is 'qualifier'.
 
+Note that such settings must be performed before adding any projects for having them influencing the said projects.
+
 **Example**
 
+    setting osgi.release.qualifier release
     project /home/me/workspace/com.inventage.project.plugin
-    addConfiguration osgi.release.qualifier release
     release com.inventage.project.plugin
 
 ***
