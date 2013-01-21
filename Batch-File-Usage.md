@@ -32,7 +32,7 @@ Adds the project at the provided file system path to the ad hoc universe. Every 
 
 ### version \<artifact id pattern\> \<version\>
 
-Updates the version in the projects matching the provided id pattern (use '*' as wildcard) to the provided one. Also updates all dependencies in the universe. The version has to be of the OSGI version format: *n[.n[.n]][-SNAPSHOT]*.
+Updates the version in the projects matching the provided id pattern (regular expressions) to the provided one. Also updates all dependencies in the universe. The version has to be of the OSGI version format: *n[.n[.n]][-SNAPSHOT]*.
 
 **Example**
 
@@ -44,7 +44,7 @@ Updates the version in the projects matching the provided id pattern (use '*' as
 
 ### incrementMajor \<artifact id pattern\>
 
-Updates the version in the projects matching the provided id pattern (use '*' as wildcard) to the next major snapshot. Also updates all dependencies in the universe.
+Updates the version in the projects matching the provided id pattern (regular expressions) to the next major snapshot. Also updates all dependencies in the universe.
 
 **Example**
 
@@ -55,7 +55,7 @@ Updates the version in the projects matching the provided id pattern (use '*' as
 
 ### incrementMinor \<artifact id pattern\>
 
-Updates the version in the projects matching the provided id pattern (use '*' as wildcard) to the next minor snapshot. Also updates all dependencies in the universe.
+Updates the version in the projects matching the provided id pattern (regular expressions) to the next minor snapshot. Also updates all dependencies in the universe.
 
 **Example**
 
@@ -66,7 +66,7 @@ Updates the version in the projects matching the provided id pattern (use '*' as
 
 ### incrementBugfix \<artifact id pattern\>
 
-Updates the version in the projects matching the provided id pattern (use '*' as wildcard) to the next bugfix snapshot. Also updates all dependencies in the universe.
+Updates the version in the projects matching the provided id pattern (regular expressions) to the next bugfix snapshot. Also updates all dependencies in the universe.
 
 **Example**
 
@@ -77,7 +77,7 @@ Updates the version in the projects matching the provided id pattern (use '*' as
 
 ### release \<artifact id pattern\>
 
-Updates the version in the projects matching the provided id pattern (use '*' as wildcard) to the release, that is, removing any snapshot qualifiers. Also updates all dependencies in the universe.
+Updates the version in the projects matching the provided id pattern (regular expressions) to the release, that is, removing any snapshot qualifiers. Also updates all dependencies in the universe.
 
 **Example**
 
@@ -88,7 +88,7 @@ Updates the version in the projects matching the provided id pattern (use '*' as
 
 ### snapshot \<artifact id pattern\>
 
-Updates the version in the projects matching the provided id pattern (use '*' as wildcard) to the snapshot, that is, adding snapshot qualifiers, if needed. Also updates all dependencies in the universe.
+Updates the version in the projects matching the provided id pattern (regular expressions) to the snapshot, that is, adding snapshot qualifiers, if needed. Also updates all dependencies in the universe.
 
 **Example**
 
