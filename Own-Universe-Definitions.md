@@ -16,4 +16,24 @@ Store this information as xml file, e.g. *myProjectUniverseDefinition.xml*.
 
 To make your self-defined universe available to the tool, you need to provide its location as a preference. Open the Eclipse Preferences ('Window -> Preferences'), search for the 'Versioning' list entry, and add your xml file with the 'Add...' button. For the file being accepted, all locations need to point to valid directories.
 
-[[preferences_versioning.png]]
+[[preferences_universe_definition_dialog.png]]
+
+## Using Eclipse workspace variables
+
+You may use the known Eclipse workspace path variables in the universe definition XML file including:
+
+* ECLIPSE_HOME
+* PARENT_LOC
+* PROJECT_LOC
+* WORKSPACE_LOC
+
+Use them enclosed in the ususal variable delimiters `${var}` for a given variable 'var'. For example, the above file looks as follows having the paths set relative to the workspace:
+
+    <projectuniverse name="My Project Universe">
+        <project location="${workspace_loc}/com.inventage.project.plugin1" />
+        <project location="${workspace_loc}/com.inventage.project.plugin2" />
+        <project location="${workspace_loc}/com.inventage.project.plugin3" />
+    </projectuniverse>
+
+
+Find more information in the respective Eclipse information page: [Eclipse documentation; Path variables](http://help.eclipse.org/juno/index.jsp?topic=%2Forg.eclipse.platform.doc.user%2Fconcepts%2Fcpathvars.htm).
