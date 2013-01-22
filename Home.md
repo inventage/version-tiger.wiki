@@ -13,6 +13,7 @@ Are you tired of the renaming orgy every time your project changes the version? 
 * [[Own Universe Definitions]]
 * [[Command Line Tool]]
 * [[Batch File Usage]]
+* [[Settings]]
 
 ## [[Developer's Manual]]
 

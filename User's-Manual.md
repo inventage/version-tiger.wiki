@@ -9,3 +9,4 @@ Learn about these modes in the following chapters:
 * [[Own Universe Definitions]]
 * [[Command Line Tool]]
 * [[Batch File Usage]]
+* [[Settings]]
