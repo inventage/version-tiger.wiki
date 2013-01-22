@@ -49,7 +49,6 @@ Then we're going to get the source code. For that purpose, we change to the work
 
     $ cd /home/user/projects/version-tiger/workspace
     $ git clone https://github.com/inventage/version-tiger.git
-    $ cd version-tiger
 
 We now have the subprojects lying in the following directory:
 
@@ -57,9 +56,9 @@ We now have the subprojects lying in the following directory:
 
 ## 3. Build project
 
-The project is built with maven. Assuming we are now in the project root, we change into the build directory and build the project with this commands:
+The project is built with maven. We change into the build directory and build the project with this commands:
 
-    $ cd versiontiger.build
+    $ cd version-tiger/versiontiger.build
     $ mvn clean install
     
 The build process is needed for generation of some code. It first downloads all desired artifacts and then starts to build the project.
