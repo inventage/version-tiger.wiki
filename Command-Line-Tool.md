@@ -24,7 +24,7 @@ To start the interactive mode, just execute the JAR without parameters:
 
 You may now enter commands according to the rules in [[Batch File Usage]]. For the help screen, just enter 'help' and press return.
 
-[Screenshot console with help screen]
+[[terminal_cli.png]]
 
 ## Executing batch files on the console
 
