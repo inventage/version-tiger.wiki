@@ -10,9 +10,13 @@ Read more about these modes in the following chapters.
 
 ## Installation
 
-Download the tool's CLI JAR file from the download site:
+Download the tool's CLI JAR file `com.inventage.tools.versiontiger-cli.jar` from the download site:
 
-    http://...
+> https://github.com/inventage/version-tiger-repos/tree/master/cli
+    
+or just use this direct download link: 
+
+> https://github.com/inventage/version-tiger-repos/raw/master/cli/com.inventage.tools.versiontiger-cli.jar
     
 You may put it into an arbitrary directory. Usually, you want to keep it in the vicinity of the projects you're versioning.
 
@@ -20,7 +24,7 @@ You may put it into an arbitrary directory. Usually, you want to keep it in the 
 
 To start the interactive mode, just execute the JAR without parameters:
 
-    $ java -jar version-tiger-cli.jar
+    $ java -jar com.inventage.tools.versiontiger-cli.jar
 
 You may now enter commands according to the rules in [[Batch File Usage]]. For the help screen, just enter 'help' and press return.
 
@@ -30,7 +34,7 @@ You may now enter commands according to the rules in [[Batch File Usage]]. For t
 
 Assuming you have a batch file *myVersionings.versiontiger* at hand (for syntax and hints see the [[Batch File Usage]] page). Execute the JAR file with your batch file as argument:
 
-    $ java -jar version-tiger-cli.jar myVersionings.versiontiger
+    $ java -jar com.inventage.tools.versiontiger-cli.jar myVersionings.versiontiger
     
 The operations declared in the file are subsequently executed.
 

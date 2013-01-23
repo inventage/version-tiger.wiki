@@ -240,8 +240,8 @@ Contents of the file *snapshot.versiontiger*:
 
 To release, you now can call the following command from a project directory:
 
-    $ java -jar version-tiger-cli.jar release.versiontiger
+    $ java -jar com.inventage.tools.versiontiger-cli.jar release.versiontiger
     
 Analogous, call the following for snapshotting the project:
 
-    $ java -jar version-tiger-cli.jar snapshot.versiontiger
+    $ java -jar com.inventage.tools.versiontiger-cli.jar snapshot.versiontiger
