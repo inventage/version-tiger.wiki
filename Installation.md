@@ -2,4 +2,6 @@ For the installation of the plugin in Eclipse, open the "Help -> Install new sof
 
     https://raw.github.com/inventage/version-tiger-repos/master/releases/
 
-Then, check the plugin and install it.
+Then, check the 'Inventage Version Tiger' feature and install it.
+
+Soon, the Version Tiger will also be available on the Eclipse Marketplace.
