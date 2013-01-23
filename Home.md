@@ -19,4 +19,3 @@ Are you tired of the renaming orgy every time your project changes the version? 
 
 * [[Workspace Setup]]
 * [[Project Structure]]
-* [[Data Model]]
