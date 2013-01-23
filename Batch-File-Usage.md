@@ -143,17 +143,8 @@ Allows to globally set certain version tiger settings. We currently support the 
 
 ### property \<artifact id\> \<key\> \<value\>
 
-Updates or appends a property into the POM file of the given project. Besides arbitrary strings for the *key* and *value* you may also use the following variables which wrap properties of other projects in the universe.
+Updates or appends a property into the POM file of the given project.    
 
-The version of an artifact in the Maven format:
-
-    ${version:my.artifact.id}
-
-The version of an artifact in the OSGI format:
-
-    ${osgiVersion:my.artifact.id}
-    
-    
 **Examples**
 
     project /home/me/workspace/com.inventage.project.plugin
@@ -169,29 +160,24 @@ The (simplified) POM file of the artifact has the following contents afterwards:
         </properties>
     </project>
 
-The use of the internal variables is demonstrated with this simple example:
-    
-    # First, we set the version of the 'other_plugin'
-    project /home/me/workspace/com.inventage.project.other_plugin
-    version com.inventage.project.other_plugin 0.0.3
-    
-    # Then, we add this version as property in the POM file of another plugin.
-    project /home/me/workspace/com.inventage.project.plugin
-    property com.inventage.project.plugin otherPluginVersion ${version:com.inventage.project.other_plugin}
 
-The (simplified) POM file of the artifact has the following contents afterwards:
-    
-    <project>
-        <artifactId>com.inventage.project.plugin</artifactId>
-        <version>1.2.3-SNAPSHOT</version>
-        <properties>
-            <otherPluginVersion>0.0.3</otherPluginVersion>
-        </properties>
-    </project>
-    
+## Defined Variables
 
+In any command argument, you may use variables. The following variables are supported:
 
-## Sample 
+* ${version:my.project.id} - The version of a project in the Maven format.
+* ${osgiVersion:my.project.id} - The version of a project in the OSGI format.
+* ${property:my.project.id:key} - The property value for the given key in the given project.  
+
+**Example**
+
+    project /home/me/workspace/my.project
+    project /home/me/workspace/other.project
+    version my.project ${version:other.project}-${property:my.project:mySuffix}
+
+*** 
+
+## Overall sample 
 
 The following sample uses a project scenario which needs to release and snapshot from time to time. The respective commands are placed in two distinct *.versiontiger* files which can be called on demand.
 
@@ -204,8 +190,8 @@ Contents of the file *projects.versiontiger*:
     project ./../server/my.plugin4
     project ./../server/my.plugin5
     project ./../client/my.plugin6
-    project ./../client/my.plugin7
     project ./../client/my.feature
+    project ./../client/assembly
     # ...
 
 Contents of the file *release.versiontiger*:
@@ -216,6 +202,8 @@ Contents of the file *release.versiontiger*:
     # Releasing all artifacts
     release my.plugin.*
     release my.feature
+    release assembly
+    property assembly feature-version ${version:my.feature}
     # ...
 
 Contents of the file *snapshot.versiontiger*:
@@ -224,8 +212,10 @@ Contents of the file *snapshot.versiontiger*:
     include projects.versiontiger
 
     # Snapshotting all artifacts
-    incrementBugfix my.plugin.*1
+    incrementBugfix my.plugin.*
     incrementMajor my.feature
+    incrementBugfix assembly
+    property assembly feature-version ${version:my.feature}
     # ...
 
 To switch to release versions, you now can call the following command from a project directory:
