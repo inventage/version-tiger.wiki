@@ -1,11 +1,11 @@
 There are two ways to use the software;
-* the eclipse plugin dialog mode, and the 
-* CLI (command line interface) mode.
+* as Eclipse Plugin, and
+* as CLI (command line interface).
 
 Learn about these modes in the following chapters:
 
-* [[Installation]]
-* [[Eclipse Dialog]]
+* [[Eclipse plugin installation]]
+* [[Eclipse plugin usage]]
 * [[Own Universe Definitions]]
 * [[Command Line Tool]]
 * [[Batch File Usage]]
