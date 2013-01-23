@@ -10,11 +10,7 @@ Read more about these modes in the following chapters.
 
 ## Installation
 
-Download the tool's CLI JAR file `com.inventage.tools.versiontiger-cli.jar` from the download site:
-
-> https://github.com/inventage/version-tiger-repos/tree/master/cli
-    
-or just use this direct download link: 
+Download the tool's CLI JAR file `com.inventage.tools.versiontiger-cli.jar` (newest release):
 
 > https://github.com/inventage/version-tiger-repos/raw/master/cli/com.inventage.tools.versiontiger-cli.jar
     
