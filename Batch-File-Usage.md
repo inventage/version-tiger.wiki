@@ -32,19 +32,19 @@ Adds the project at the provided file system path to the ad hoc universe. Every 
 
 ### version \<artifact id pattern\> \<version\>
 
-Updates the version in the projects matching the provided id pattern (regular expressions) to the provided one. Also updates all dependencies in the universe. The version has to be of the OSGI version format: *n[.n[.n]][-SNAPSHOT]*.
+Updates the version in the projects matching the provided id pattern (regular expressions: e.g. .*) to the provided one. Also updates all dependencies in the universe. The version has to be in Maven format.
 
 **Example**
 
     project /home/me/workspace/com.inventage.project.plugin1
     project /home/me/workspace/com.inventage.project.plugin2
-    version com.inventage.project.* 1.2.3-SNAPSHOT
+    version com.inventage.project..* 1.2.3-SNAPSHOT
 
 ***
 
 ### incrementMajor \<artifact id pattern\>
 
-Updates the version in the projects matching the provided id pattern (regular expressions) to the next major snapshot. Also updates all dependencies in the universe.
+Updates the version in the projects matching the provided id pattern (regular expressions, e.g. .*) to the next major snapshot (e.g. 1.2.0 to 2.0.0-SNAPSHOT). Also updates all dependencies in the universe.
 
 **Example**
 
@@ -55,7 +55,7 @@ Updates the version in the projects matching the provided id pattern (regular ex
 
 ### incrementMinor \<artifact id pattern\>
 
-Updates the version in the projects matching the provided id pattern (regular expressions) to the next minor snapshot. Also updates all dependencies in the universe.
+Updates the version in the projects matching the provided id pattern (regular expressions, e.g. .*) to the next minor snapshot (e.g. 1.2.1 to 1.3.0-SNAPSHOT). Also updates all dependencies in the universe.
 
 **Example**
 
@@ -66,7 +66,7 @@ Updates the version in the projects matching the provided id pattern (regular ex
 
 ### incrementBugfix \<artifact id pattern\>
 
-Updates the version in the projects matching the provided id pattern (regular expressions) to the next bugfix snapshot. Also updates all dependencies in the universe.
+Updates the version in the projects matching the provided id pattern (regular expressions, e.g. .*) to the next bugfix snapshot (e.g. 1.2.1 to 1.2.2-SNAPSHOT). Also updates all dependencies in the universe.
 
 **Example**
 
@@ -77,7 +77,7 @@ Updates the version in the projects matching the provided id pattern (regular ex
 
 ### release \<artifact id pattern\>
 
-Updates the version in the projects matching the provided id pattern (regular expressions) to the release, that is, removing any snapshot qualifiers. Also updates all dependencies in the universe.
+Updates the version in the projects matching the provided id pattern (regular expressions, e.g. .*) to the release version (e.g. 1.2.0-SNAPSHOT to 1.2.0). Also updates all dependencies in the universe.
 
 **Example**
 
@@ -88,7 +88,7 @@ Updates the version in the projects matching the provided id pattern (regular ex
 
 ### snapshot \<artifact id pattern\>
 
-Updates the version in the projects matching the provided id pattern (regular expressions) to the snapshot, that is, adding snapshot qualifiers, if needed. Also updates all dependencies in the universe.
+Updates the version in the projects matching the provided id pattern (regular expressions, e.g. .*) to the snapshot version (e.g. 1.2.0 to 1.2.0-SNAPSHOT). Also updates all dependencies in the universe.
 
 **Example**
 
@@ -99,11 +99,10 @@ Updates the version in the projects matching the provided id pattern (regular ex
 
 ### updateReferences \<artifact id pattern\> \<version\>
 
-Searches in the universe for occurrences of the stated project (or, projects if there are more than one matches). If the occurrences match the current version of the stated project, their reference versions are updated to the provided version.
+Searches in the universe for occurrences of the stated project (or, projects if there are more than one matches). If the occurrences match the current version of the stated project, their reference versions are updated to the provided version. The project itself doesn't need to be defined in the universe.
 
 **Example**
 
-    project /home/me/workspace/com.inventage.project.plugin
     project /home/me/workspace/com.inventage.project.depending_plugin1
     project /home/me/workspace/com.inventage.project.depending_plugin2
     updateReferences com.inventage.project.plugin 1.2.3
@@ -129,14 +128,14 @@ Contents of another file:
 
 ### setting \<key\> \<value\>
 
-Allows to globally set certain system properties and configuration items. We currently support the following configuration items:
+Allows to globally set certain version tiger settings. We currently support the following configuration items:
 
 * **osgi.release.qualifier**: Defines the qualifier which is used on OSGI release versions. By default, this is the empty string.
 * **osgi.snapshot.qualifier**: Defines the qualifier which is used on OSGI snapshot versions. By default, this is 'qualifier'.
 
 **Example**
 
-    setting osgi.release.qualifier release
+    setting osgi.release.qualifier RELEASE
     project /home/me/workspace/com.inventage.project.plugin
     release com.inventage.project.plugin
 
@@ -144,7 +143,7 @@ Allows to globally set certain system properties and configuration items. We cur
 
 ### property \<artifact id\> \<key\> \<value\>
 
-Writes a property into the POM file of the provided project. Besides arbitrary strings for the *key* and *value* you may also use the following variables which wrap properties of other projects in the universe.
+Updates or appends a property into the POM file of the given project. Besides arbitrary strings for the *key* and *value* you may also use the following variables which wrap properties of other projects in the universe.
 
 The version of an artifact in the Maven format:
 
@@ -206,6 +205,7 @@ Contents of the file *projects.versiontiger*:
     project ./../server/my.plugin5
     project ./../client/my.plugin6
     project ./../client/my.plugin7
+    project ./../client/my.feature
     # ...
 
 Contents of the file *release.versiontiger*:
@@ -214,13 +214,8 @@ Contents of the file *release.versiontiger*:
     include projects.versiontiger
 
     # Releasing all artifacts
-    release my.plugin1
-    release my.plugin2
-    release my.plugin3
-    release my.plugin4
-    release my.plugin5
-    release my.plugin6
-    release my.plugin7
+    release my.plugin.*
+    release my.feature
     # ...
 
 Contents of the file *snapshot.versiontiger*:
@@ -229,19 +224,14 @@ Contents of the file *snapshot.versiontiger*:
     include projects.versiontiger
 
     # Snapshotting all artifacts
-    snapshot my.plugin1
-    snapshot my.plugin2
-    snapshot my.plugin3
-    snapshot my.plugin4
-    snapshot my.plugin5
-    snapshot my.plugin6
-    snapshot my.plugin7
+    incrementBugfix my.plugin.*1
+    incrementMajor my.feature
     # ...
 
-To release, you now can call the following command from a project directory:
+To switch to release versions, you now can call the following command from a project directory:
 
     $ java -jar com.inventage.tools.versiontiger-cli.jar release.versiontiger
     
-Analogous, call the following for snapshotting the project:
+Analogous, call the following for preparing the project for the next snapshot build:
 
     $ java -jar com.inventage.tools.versiontiger-cli.jar snapshot.versiontiger
