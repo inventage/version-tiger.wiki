@@ -4,5 +4,7 @@ You may configuring your Version Tiger either in the CLI mode ([[Command Line To
 
 ## OSGI Version Qualifiers
 
-By convention, OSGI version strings show the suffix '.qualifier' when considered a snapshot version. On release versions, there is no such suffix present. However, Version Tiger allows you to set custom version suffices -- so called qualifiers -- for snapshot and release versions.
+By Tycho convention, OSGi versions have the suffix '.qualifier' for snapshots. On release versions, there is no such suffix present.
+
+However, Version Tiger allows you to set custom version suffices (so called qualifiers) individually for snapshot and release versions.
 Enter the desired values in the text fields. Note that the settings only hold for the Eclipse plugin of the software. The CLI version ([[Command Line Tool]]) has to be set up with the respective command line operation.
