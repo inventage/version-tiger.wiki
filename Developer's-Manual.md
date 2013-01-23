@@ -4,4 +4,3 @@ See the [[Workspace Setup]] page to learn how to set up the project on your loca
 
 * [[Workspace Setup]]
 * [[Project Structure]]
-* [[Data Model]]
