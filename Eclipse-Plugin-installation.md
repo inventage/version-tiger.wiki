@@ -5,3 +5,5 @@ Alternatively, you may open the "Help -> Install new software..." menu and enter
     https://raw.github.com/inventage/version-tiger-repos/master/releases/
 
 Then, check the 'Inventage Version Tiger' feature and install it.
+
+_Please note that the update site works although you see a 404 in your browser._
