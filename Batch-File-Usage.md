@@ -99,7 +99,7 @@ Updates the version in the projects matching the provided id pattern (regular ex
 
 ### updateReferences \<artifact id pattern\> \<version\>
 
-Searches in the universe for occurrences of the stated project (or, projects if there are more than one matches). If the occurrences match the current version of the stated project, their reference versions are updated to the provided version. The project itself doesn't need to be defined in the universe.
+Searches in the universe for occurrences of the stated project (or, projects if there are more than one matches). Their reference versions are updated to the provided version. The project itself doesn't need to be defined in the universe. This is useful to update the references to a third party artifact.
 
 **Example**
 
