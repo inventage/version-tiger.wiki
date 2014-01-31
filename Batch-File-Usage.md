@@ -8,13 +8,14 @@ This is a small example:
     project /home/me/workspace/com.inventage.project.plugin
     project /home/me/workspace/com.inventage.project.depending_plugin1
     project /home/me/workspace/com.inventage.project.depending_plugin2
+    projectRoot /home/me/workspace/depending_projects
     
     # Release plugin, dependencies get updated automatically
     release com.inventage.project.plugin
     
-As you can observe, we use the hash ('#') as comment prefix. In the example above three projects are added to the (implicit) universe while we assume that 'depending_plugin1' and 'depending_plugin2' have dependencies on the 'plugin'. We then release the 'plugin' by calling the respective command, followed by the artifact id. Since we added the depending projects to the universe, all references to the 'plugin' get updated as well.
+As you can observe, we use the hash ('#') as comment prefix. In the example above three projects are added to the (implicit) universe while we assume that 'depending_plugin1' and 'depending_plugin2' have dependencies on the 'plugin'. Also all projects inside 'workspace/depending_projects' are added to the universe. We then release the 'plugin' by calling the respective command, followed by the artifact id. Since we added the depending projects to the universe, all references to the 'plugin' get updated as well.
 
-    
+
 ## Available Commands
 
 This is a presentation of the available commands. They can be used in batch files as well as in the interactive mode. You can also get a list of them by typing *help* in the interactive mode.
@@ -27,6 +28,16 @@ Adds the project at the provided file system path to the ad hoc universe. Every 
 **Example**
 
     project /home/me/workspace/com.inventage.project.plugin
+
+***
+
+### projectRoot \<path\>
+
+Looks recursively for Maven projects inside the given file system path and adds each of them to the universe.
+
+**Example**
+
+    projectRoot /home/me/workspace/projects
 
 ***
 
@@ -184,14 +195,9 @@ The following sample uses a project scenario which needs to release and snapshot
 Contents of the file *projects.versiontiger*:
 
     # Universe definition
-    project ./../service/my.plugin1
-    project ./../service/my.plugin2
-    project ./../server/my.plugin3
-    project ./../server/my.plugin4
-    project ./../server/my.plugin5
-    project ./../client/my.plugin6
-    project ./../client/my.feature
-    project ./../client/assembly
+    projectRoot ../
+    project ../library/my.plugin1
+    project ../library/my.plugin2
     # ...
 
 Contents of the file *release.versiontiger*:

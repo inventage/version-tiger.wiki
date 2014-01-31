@@ -6,6 +6,8 @@ Are you tired of the renaming orgy every time your project changes the version? 
 
 # Table of Contents
 
+## [[Release Notes]]
+
 ## [[User's Manual]]
 
 * [[Eclipse plugin installation]]

@@ -2,12 +2,12 @@ The notion of a universe is used to define the set of projects considered for de
 
 ## Project universe definition file format
 
-The project universe definition file format is an xml format containing a 'projectuniverse' parent node holding a number of 'project' nodes. It exhaustively describes a universe. See the following example of such project universe definition file:
+The project universe definition file format is an xml format containing a 'projectuniverse' parent node holding a number of 'project' nodes. It exhaustively describes a universe. Use the 'projectRoot' node to add all Maven projects inside the given folder (Version Tiger will recursively search for folders). See the following example of such a project universe definition file:
 
     <projectuniverse name="My Project Universe">
-        <project location="/home/me/workspace/com.inventage.project.plugin1" />
-        <project location="/home/me/workspace/com.inventage.project.plugin2" />
-        <project location="/home/me/workspace/com.inventage.project.plugin3" />
+        <projectRoot location="/home/me/workspace/" />
+        <project location="/home/me/workspace2/com.inventage.project.plugin1" />
+        <project location="/home/me/workspace2/com.inventage.project.plugin2" />
     </projectuniverse>
     
 Store this information as xml file, e.g. *myProjectUniverseDefinition.xml*.
@@ -30,9 +30,9 @@ You may use the known Eclipse workspace path variables in the universe definitio
 Use them enclosed in the ususal variable delimiters `${var}` for a given variable 'var'. For example, the above file looks as follows having the paths set relative to the workspace:
 
     <projectuniverse name="My Project Universe">
+        <projectRoot location="${workspace_loc}/project" />
         <project location="${workspace_loc}/com.inventage.project.plugin1" />
         <project location="${workspace_loc}/com.inventage.project.plugin2" />
-        <project location="${workspace_loc}/com.inventage.project.plugin3" />
     </projectuniverse>
 
 
