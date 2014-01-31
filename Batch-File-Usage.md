@@ -41,6 +41,16 @@ Looks recursively for Maven projects inside the given file system path and adds 
 
 ***
 
+### ignoreProject \<artifact id\>
+
+Removes a project from the universe.
+
+**Example**
+
+    ignoreProject com.inventage.project.plugin1
+
+***
+
 ### version \<artifact id pattern\> \<version\>
 
 Updates the version in the projects matching the provided id pattern (regular expressions: e.g. .*) to the provided one. Also updates all dependencies in the universe. The version has to be in Maven format.
@@ -196,6 +206,7 @@ Contents of the file *projects.versiontiger*:
 
     # Universe definition
     projectRoot ../
+    ignoreProject test.plugin
     project ../library/my.plugin1
     project ../library/my.plugin2
     # ...
