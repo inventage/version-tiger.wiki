@@ -2,9 +2,27 @@ You may configuring your Version Tiger either in the CLI mode ([[Command Line To
 
 [[preferences_general_dialog.png]]
 
-## OSGI Version Qualifiers
+Note that the settings in the dialog only hold for the Eclipse plugin of the software. The CLI version ([[Command Line Tool]]) has to be set up with the respective command line operation.
+
+
+## OSGI version qualifiers
 
 By Tycho convention, OSGi versions have the suffix '.qualifier' for snapshots. On release versions, there is no such suffix present.
 
 However, Version Tiger allows you to set custom version suffices (so called qualifiers) individually for snapshot and release versions.
-Enter the desired values in the text fields. Note that the settings only hold for the Eclipse plugin of the software. The CLI version ([[Command Line Tool]]) has to be set up with the respective command line operation.
+Enter the desired values in the text fields.
+
+## Dependency version range changes
+
+Allows to set the strategy how dependency ranges are updated in manifests (in Require-Bundle and Fragment-Host headers). By default, an adaptive strategy is chosen that tries to keep the version range (keep a major/minor/bugfix range).
+
+* *adaptive* (default): Detects if the range currently allows major, minor or bugfix changes and adapts the range accordingly.
+* *bugfix*: Sets the upper bound to the next bugfix version (exclusive) and sets the lower bound to the new version (inclusive).
+* *major*: Sets the upper bound to the next major version (exclusive) and sets the lower bound to the new version (inclusive).
+* *minor*: Sets the upper bound to the next minor version (exclusive) and sets the lower bound to the new version (inclusive).
+* *nochange*: Does not change the version range.
+* *strict*: Sets the lower and upper bound to the new version (inclusive qualifiers).
+* *uppertobugfix*: Sets the upper bound to the next bugfix version (exclusive) and leaves the lower bound as it is.
+* *uppertomajor*: Sets the upper bound to the next major version (exclusive) and leaves the lower bound as it is.
+* *uppertominor*: Sets the upper bound to the next minor version (exclusive) and leaves the lower bound as it is.
+

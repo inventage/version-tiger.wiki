@@ -51,6 +51,16 @@ Removes a project from the universe.
 
 ***
 
+### ignorePath \<path\>
+
+Removes all projects located somewhere inside the given path.
+
+**Example**
+
+    ignorePath /home/me/workspace/projects/obsoleteprojects
+
+***
+
 ### version \<artifact id pattern\> \<version\>
 
 Updates the version in the projects matching the provided id pattern (regular expressions: e.g. .*) to the provided one. Also updates all dependencies in the universe. The version has to be in Maven format.
@@ -153,9 +163,20 @@ Allows to globally set certain version tiger settings. We currently support the 
 
 * **osgi.release.qualifier**: Defines the qualifier which is used on OSGI release versions. By default, this is the empty string.
 * **osgi.snapshot.qualifier**: Defines the qualifier which is used on OSGI snapshot versions. By default, this is 'qualifier'.
+* **dependency.range.change**: Defines the strategy how a dependency version range is updated. By default, this is 'adaptive'.
+    * *adaptive*: Detects if the range currently allows major, minor or bugfix changes and adapts the range accordingly.
+    * *bugfix*: Sets the upper bound to the next bugfix version (exclusive) and sets the lower bound to the new version (inclusive).
+    * *major*: Sets the upper bound to the next major version (exclusive) and sets the lower bound to the new version (inclusive).
+    * *minor*: Sets the upper bound to the next minor version (exclusive) and sets the lower bound to the new version (inclusive).
+    * *nochange*: Does not change the version range.
+    * *strict*: Sets the lower and upper bound to the new version (inclusive qualifiers).
+    * *uppertobugfix*: Sets the upper bound to the next bugfix version (exclusive) and leaves the lower bound as it is.
+    * *uppertomajor*: Sets the upper bound to the next major version (exclusive) and leaves the lower bound as it is.
+    * *uppertominor*: Sets the upper bound to the next minor version (exclusive) and leaves the lower bound as it is.
 
 **Example**
 
+    setting dependency.range.change minor
     setting osgi.release.qualifier RELEASE
     project /home/me/workspace/com.inventage.project.plugin
     release com.inventage.project.plugin
@@ -164,7 +185,7 @@ Allows to globally set certain version tiger settings. We currently support the 
 
 ### property \<artifact id\> \<key\> \<value\>
 
-Updates or appends a property into the POM file of the given project.    
+Updates or appends a property into the POM file of the given project.
 
 **Examples**
 
@@ -181,6 +202,14 @@ The (simplified) POM file of the artifact has the following contents afterwards:
         </properties>
     </project>
 
+***
+
+### list
+
+Lists all projects in the universe.
+
+***
+
 
 ## Defined Variables
 
@@ -188,13 +217,14 @@ In any command argument, you may use variables. The following variables are supp
 
 * ${version:my.project.id} - The version of a project in the Maven format.
 * ${osgiVersion:my.project.id} - The version of a project in the OSGI format.
-* ${property:my.project.id:key} - The property value for the given key in the given project.  
+* ${property:my.project.id:key} - The property value for the given key in the given project.
+* ${any.environment.key} - The value for the given environment variable name.
 
 **Example**
 
     project /home/me/workspace/my.project
     project /home/me/workspace/other.project
-    version my.project ${version:other.project}-${property:my.project:mySuffix}
+    version my.project ${version:other.project}-${property:my.project:mySuffix}-${REVISION}
 
 *** 
 

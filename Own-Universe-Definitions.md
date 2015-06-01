@@ -2,11 +2,12 @@ The notion of a universe is used to define the set of projects considered for de
 
 ## Project universe definition file format
 
-The project universe definition file format is an xml format containing a `projectuniverse` parent node holding a number of `project` nodes. It exhaustively describes a universe. Use the `projectRoot` node to add all Maven projects inside the given folder (Version Tiger will recursively search for folders). Use `ignoreProject` to remove a project from the universe (helpful in combination with `projectRoot`). See the following example of such a project universe definition file:
+The project universe definition file format is an xml format containing a `projectuniverse` parent node holding a number of `project` nodes. It exhaustively describes a universe. Use the `projectRoot` node to add all Maven projects inside the given folder (Version Tiger will recursively search for folders). Use `ignoreProject` to remove a project from the universe and `ignorePath` to remove an entire path (helpful in combination with `projectRoot`). See the following example of such a project universe definition file:
 
     <projectuniverse name="My Project Universe">
         <projectRoot location="/home/me/workspace/" />
         <ignoreProject id="test.plugin" />
+        <ignorePath location="/home/me/workspace/obsolete" />
         <project location="/home/me/workspace2/com.inventage.project.plugin1" />
         <project location="/home/me/workspace2/com.inventage.project.plugin2" />
     </projectuniverse>
@@ -32,7 +33,7 @@ Use them enclosed in the ususal variable delimiters `${var}` for a given variabl
 
     <projectuniverse name="My Project Universe">
         <projectRoot location="${workspace_loc}/project" />
-        <ignoreProject id="test.plugin" />
+        <ignorePath location="${workspace_loc}/project/target" />
         <project location="${workspace_loc}/com.inventage.project.plugin1" />
         <project location="${workspace_loc}/com.inventage.project.plugin2" />
     </projectuniverse>

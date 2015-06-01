@@ -1,7 +1,19 @@
-The latest version of _Version Tiger_ is **1.2.0**.
+The latest version of _Version Tiger_ is **1.3.1**.
 
 New and Noteworthy
 ------------------
+
+### 1.3.1
+
+* Dependency version ranges are now adapted smoothly (e.g. if a minor range is detected, the lower bound will be updated to the new version but setting the upper bound to the next higher minor version). The strategy can be switched to another one by defining the setting *dependency.range.change*.
+* Invalid project locations are now displayed nicely.
+* Version requests for projects that inherit its version from its parent are now ignored.
+* Entire project paths can now be ignored (e.g. when using `projectRoot`).
+* Fixed a bug in updateReferences command
+* Added a `ensureVersion` command to assert a minimal required version tiger version.
+* Command arguments in command line mode can now consume environment variables.
+
+[Resolved issues in 1.3.1](https://github.com/inventage/version-tiger/issues?milestone=4&q=is%3Aclosed)
 
 ### 1.2.0
 
