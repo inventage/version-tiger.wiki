@@ -15,7 +15,6 @@ This is a small example:
     
 As you can observe, we use the hash ('#') as comment prefix. In the example above three projects are added to the (implicit) universe while we assume that 'depending_plugin1' and 'depending_plugin2' have dependencies on the 'plugin'. Also all projects inside 'workspace/depending_projects' are added to the universe. We then release the 'plugin' by calling the respective command, followed by the artifact id. Since we added the depending projects to the universe, all references to the 'plugin' get updated as well.
 
-
 ## Available Commands
 
 This is a presentation of the available commands. They can be used in batch files as well as in the interactive mode. You can also get a list of them by typing *help* in the interactive mode.
@@ -43,7 +42,7 @@ Makes sure that all the projects matching the given pattern (regular expressions
 
 ***
 
-### ensureStrictOsgiDependencyTo <project-id>
+### ensureStrictOsgiDependencyTo \<project-id\>
 
 Makes sure that all dependent projects to the given project define strict OSGi dependencies, e.g.: [1.2.0;1.2.1) . Stops execution else.
 

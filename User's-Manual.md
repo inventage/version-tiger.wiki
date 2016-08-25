@@ -1,12 +1,13 @@
-There are two ways to use the software;
-* as Eclipse Plugin, and
-* as CLI (command line interface).
+There are three ways to use the software;
+* as Eclipse Plugin,
+* as CLI (command line interface), and
+* as maven plugin.
 
 Learn about these modes in the following chapters:
 
 * [[Eclipse plugin installation]]
 * [[Eclipse plugin usage]]
 * [[Own Universe Definitions]]
-* [[Command Line Tool]]
+* [[Command Line Tool]]/Maven plugin
 * [[Batch File Usage]]
 * [[Settings]]

@@ -21,5 +21,6 @@ Select one of the options provided below to define the exact operation to be per
 * **Release**: Removes '-SNAPSHOT' from Maven versions, and '.qualifier' from OSGi versions. E.g.: *1.2.3-SNAPSHOT gets 1.2.3*
 * **Increment major/minor/bugfix and set to snapshot**: Increments the selected version part and adds the snapshot suffix if there isn't already one. E.g.: *2.0.0 gets 2.0.1-SNAPSHOT*
 * **Set version manually**: Lets you freely choose the Maven version
+* **Release with suffix**: Removes '-SNAPSHOT' from Maven versions, and '.qualifier' from OSGi versions but adds the given suffix to all versions. E.g.: *1.2.3-SNAPSHOT gets 1.2.3.suffix*
 
-The way how Maven versions are converted to OSGi versions is customizable.
+The way how Maven versions are converted to OSGi versions is customizable, see [[Settings]].

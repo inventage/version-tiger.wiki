@@ -7,10 +7,12 @@ Note that the settings in the dialog only hold for the Eclipse plugin of the sof
 
 ## OSGI version qualifiers
 
-By Tycho convention, OSGi versions have the suffix '.qualifier' for snapshots. On release versions, there is no such suffix present.
+When using the `qualifierForSnapshotDistinction` strategy (which is the default), version tiger follows the Tycho convention meaning OSGi versions have the suffix '.qualifier' for snapshots. On release versions, there is no such suffix present.
 
 However, Version Tiger allows you to set custom version suffices (so called qualifiers) individually for snapshot and release versions.
 Enter the desired values in the text fields.
+
+When using the other strategy `suffixToQualifier`, version tiger uses the maven suffix (e.g. 1.2.3.Suffix) for the OSGi qualifier.
 
 ## Dependency version range changes
 
