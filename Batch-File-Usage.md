@@ -21,55 +21,80 @@ As you can observe, we use the hash ('#') as comment prefix. In the example abov
 This is a presentation of the available commands. They can be used in batch files as well as in the interactive mode. You can also get a list of them by typing *help* in the interactive mode.
 
 
-### project \<path\>
+### ensureRelease \<my.artifact.id-pattern\>
 
-Adds the project at the provided file system path to the ad hoc universe. Every instance of the Version Tiger forms its own universe.
+Makes sure that all the projects matching the given pattern (regular expressions, e.g. .*) have a release version. Stops execution else.
 
 **Example**
 
     project /home/me/workspace/com.inventage.project.plugin
+    ensureRelease com.inventage..*
 
 ***
 
-### projectRoot \<path\>
+### ensureSnapshot \<my.artifact.id-pattern\>
 
-Looks recursively for Maven projects inside the given file system path and adds each of them to the universe.
+Makes sure that all the projects matching the given pattern (regular expressions, e.g. .*) have a snapshot version. Stops execution else.
 
 **Example**
 
-    projectRoot /home/me/workspace/projects
+    project /home/me/workspace/com.inventage.project.plugin
+    ensureSnapshot com.inventage.project.plugin
 
 ***
 
-### ignoreProject \<artifact id\>
+### ensureStrictOsgiDependencyTo <project-id>
 
-Removes a project from the universe.
+Makes sure that all dependent projects to the given project define strict OSGi dependencies, e.g.: [1.2.0;1.2.1) . Stops execution else.
 
 **Example**
 
-    ignoreProject com.inventage.project.plugin1
+    projectRoot /home/me/workspace
+    ensureStrictOsgiDependencyTo com.inventage.project.model
 
 ***
 
-### ignorePath \<path\>
+### ensureVersion \<version\>
 
-Removes all projects located somewhere inside the given path.
+Makes sure that the versiontiger version itself has at least the given version. If the versiontiger is too old, it will stop execution.
 
 **Example**
 
-    ignorePath /home/me/workspace/projects/obsoleteprojects
+    ensureVersion 1.3.1
 
 ***
 
-### version \<artifact id pattern\> \<version\>
+### help
 
-Updates the version in the projects matching the provided id pattern (regular expressions: e.g. .*) to the provided one. Also updates all dependencies in the universe. The version has to be in Maven format.
+Shows the usage of all available commands.
+
+***
+
+### include \<path\>
+
+Includes the batch file found at the provided path and executes it in the context of the current batch file.
 
 **Example**
 
-    project /home/me/workspace/com.inventage.project.plugin1
-    project /home/me/workspace/com.inventage.project.plugin2
-    version com.inventage.project..* 1.2.3-SNAPSHOT
+Contents of *release.versiontiger*:
+
+    project /home/me/workspace/com.inventage.project.plugin
+
+Contents of another file:
+
+    include /home/me/workspace/tools/release.versiontiger
+    snapshot com.inventage.project.plugin
+
+***
+
+### incrementBugfix \<artifact id pattern\>
+
+Updates the version in the projects matching the provided id pattern (regular expressions, e.g. .*) to the next bugfix snapshot (e.g. 1.2.1 to 1.2.2-SNAPSHOT). Also updates all dependencies in the universe.
+
+**Example**
+
+    project /home/me/workspace/com.inventage.project.plugin
+    incrementBugfix com.inventage.project.plugin
 
 ***
 
@@ -95,14 +120,70 @@ Updates the version in the projects matching the provided id pattern (regular ex
 
 ***
 
-### incrementBugfix \<artifact id pattern\>
+### ignoreProject \<artifact id\>
 
-Updates the version in the projects matching the provided id pattern (regular expressions, e.g. .*) to the next bugfix snapshot (e.g. 1.2.1 to 1.2.2-SNAPSHOT). Also updates all dependencies in the universe.
+Removes a project from the universe.
+
+**Example**
+
+    ignoreProject com.inventage.project.plugin1
+
+***
+
+### ignorePath \<path\>
+
+Removes all projects located somewhere inside the given path.
+
+**Example**
+
+    ignorePath /home/me/workspace/projects/obsoleteprojects
+
+***
+
+### list
+
+Lists all projects in the universe.
+
+***
+
+### project \<path\>
+
+Adds the project at the provided file system path to the ad hoc universe. Every instance of the Version Tiger forms its own universe.
 
 **Example**
 
     project /home/me/workspace/com.inventage.project.plugin
-    incrementBugfix com.inventage.project.plugin
+
+***
+
+### projectRoot \<path\>
+
+Looks recursively for Maven projects inside the given file system path and adds each of them to the universe.
+
+**Example**
+
+    projectRoot /home/me/workspace/projects
+
+***
+
+### property \<artifact id\> \<key\> \<value\>
+
+Updates or appends a property into the POM file of the given project.
+
+**Examples**
+
+    project /home/me/workspace/com.inventage.project.plugin
+    property com.inventage.project.plugin myProperty myContent
+    
+The (simplified) POM file of the artifact has the following contents afterwards:
+
+    <project>
+        <artifactId>com.inventage.project.plugin</artifactId>
+        <version>1.2.3-SNAPSHOT</version>
+        <properties>
+            <myProperty>myContent</myProperty>
+        </properties>
+    </project>
 
 ***
 
@@ -112,6 +193,48 @@ Updates the version in the projects matching the provided id pattern (regular ex
 
 **Example**
 
+    project /home/me/workspace/com.inventage.project.plugin
+    release com.inventage.project.plugin
+
+***
+
+### releaseWithSuffix \<my.artifact.id-pattern\> \<suffix\>
+
+Makes only sense together with the suffixToQualifier osgi.version.mapping setting. Updates the version in the projects matching the provided id pattern (regular expressions, e.g. .*) to the release version but sets the suffix to the given one.
+
+**Example**
+
+    project /home/me/workspace/com.inventage.project.plugin
+    setting osgi.version.mapping suffixToQualifier
+    releaseWithSuffix com.inventage.project.plugin 20160825-1045
+
+***
+
+### setting \<key\> \<value\>
+
+Allows to globally set certain version tiger settings. We currently support the following configuration items:
+
+* **dependency.range.change**: Defines the strategy how a dependency version range is updated. By default, this is 'adaptive'.
+    * *adaptive*: Detects if the range currently allows major, minor or bugfix changes and adapts the range accordingly.
+    * *bugfix*: Sets the upper bound to the next bugfix version (exclusive) and sets the lower bound to the new version (inclusive).
+    * *major*: Sets the upper bound to the next major version (exclusive) and sets the lower bound to the new version (inclusive).
+    * *minor*: Sets the upper bound to the next minor version (exclusive) and sets the lower bound to the new version (inclusive).
+    * *nochange*: Does not change the version range.
+    * *strict*: Sets the lower and upper bound to the new version (inclusive qualifiers).
+    * *uppertobugfix*: Sets the upper bound to the next bugfix version (exclusive) and leaves the lower bound as it is.
+    * *uppertomajor*: Sets the upper bound to the next major version (exclusive) and leaves the lower bound as it is.
+    * *uppertominor*: Sets the upper bound to the next minor version (exclusive) and leaves the lower bound as it is.
+* **osgi.release.qualifier**: Defines the qualifier which is used on OSGI release versions. By default, this is the empty string.
+* **osgi.snapshot.qualifier**: Defines the qualifier which is used on OSGI snapshot versions. By default, this is 'qualifier'.
+* **osgi.version.mapping**: Defines the strategy how maven versions are mapped to OSGI versions.
+    * *qualifierForSnapshotDistinction* (default): Looses the maven suffix and uses the OSGi qualifier to distinguish snapshots and releases.
+    * *suffixToQualifier*: Uses the suffix from Maven as qualifier.
+    
+
+**Example**
+
+    setting dependency.range.change minor
+    setting osgi.release.qualifier RELEASE
     project /home/me/workspace/com.inventage.project.plugin
     release com.inventage.project.plugin
 
@@ -140,73 +263,15 @@ Searches in the universe for occurrences of the stated project (or, projects if 
 
 ***
 
-### include \<path\>
+### version \<artifact id pattern\> \<version\>
 
-Includes the batch file found at the provided path and executes it in the context of the current batch file.
-
-**Example**
-
-Contents of *release.versiontiger*:
-
-    project /home/me/workspace/com.inventage.project.plugin
-
-Contents of another file:
-
-    include /home/me/workspace/tools/release.versiontiger
-    snapshot com.inventage.project.plugin
-
-***
-
-### setting \<key\> \<value\>
-
-Allows to globally set certain version tiger settings. We currently support the following configuration items:
-
-* **osgi.release.qualifier**: Defines the qualifier which is used on OSGI release versions. By default, this is the empty string.
-* **osgi.snapshot.qualifier**: Defines the qualifier which is used on OSGI snapshot versions. By default, this is 'qualifier'.
-* **dependency.range.change**: Defines the strategy how a dependency version range is updated. By default, this is 'adaptive'.
-    * *adaptive*: Detects if the range currently allows major, minor or bugfix changes and adapts the range accordingly.
-    * *bugfix*: Sets the upper bound to the next bugfix version (exclusive) and sets the lower bound to the new version (inclusive).
-    * *major*: Sets the upper bound to the next major version (exclusive) and sets the lower bound to the new version (inclusive).
-    * *minor*: Sets the upper bound to the next minor version (exclusive) and sets the lower bound to the new version (inclusive).
-    * *nochange*: Does not change the version range.
-    * *strict*: Sets the lower and upper bound to the new version (inclusive qualifiers).
-    * *uppertobugfix*: Sets the upper bound to the next bugfix version (exclusive) and leaves the lower bound as it is.
-    * *uppertomajor*: Sets the upper bound to the next major version (exclusive) and leaves the lower bound as it is.
-    * *uppertominor*: Sets the upper bound to the next minor version (exclusive) and leaves the lower bound as it is.
+Updates the version in the projects matching the provided id pattern (regular expressions: e.g. .*) to the provided one. Also updates all dependencies in the universe. The version has to be in Maven format.
 
 **Example**
 
-    setting dependency.range.change minor
-    setting osgi.release.qualifier RELEASE
-    project /home/me/workspace/com.inventage.project.plugin
-    release com.inventage.project.plugin
-
-***
-
-### property \<artifact id\> \<key\> \<value\>
-
-Updates or appends a property into the POM file of the given project.
-
-**Examples**
-
-    project /home/me/workspace/com.inventage.project.plugin
-    property com.inventage.project.plugin myProperty myContent
-    
-The (simplified) POM file of the artifact has the following contents afterwards:
-
-    <project>
-        <artifactId>com.inventage.project.plugin</artifactId>
-        <version>1.2.3-SNAPSHOT</version>
-        <properties>
-            <myProperty>myContent</myProperty>
-        </properties>
-    </project>
-
-***
-
-### list
-
-Lists all projects in the universe.
+    project /home/me/workspace/com.inventage.project.plugin1
+    project /home/me/workspace/com.inventage.project.plugin2
+    version com.inventage.project..* 1.2.3-SNAPSHOT
 
 ***
 
