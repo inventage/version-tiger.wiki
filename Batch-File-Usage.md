@@ -199,7 +199,9 @@ Updates the version in the projects matching the provided id pattern (regular ex
 
 ### releaseWithSuffix \<my.artifact.id-pattern\> \<suffix\>
 
-Makes only sense together with the suffixToQualifier osgi.version.mapping setting. Updates the version in the projects matching the provided id pattern (regular expressions, e.g. .*) to the release version but sets the suffix to the given one.
+Updates the version in the projects matching the provided id pattern (regular expressions, e.g. .*) to the release version but sets the suffix to the given one. If the suffix argument is prefixed with a dash, the suffix will be separated by a dash not a dot.
+
+If you use this command on OSGi artifacts, you might consider the ``setting suffixToQualifier osgi.version.mapping`` which will map the maven suffix to the OSGi qualifier.
 
 **Example**
 
